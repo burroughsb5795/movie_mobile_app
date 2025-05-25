@@ -1,68 +1,20 @@
-import {View, Text, ScrollView, Image, StyleSheet} from 'react-native'
-import React, {Component, useEffect} from 'react'
+import {View, Text, ScrollView, Image} from 'react-native'
+import React from 'react'
 import {useLocalSearchParams} from "expo-router";
 import {fetchDetails} from "@/services/api";
 import useFetch from "@/services/useFetch";
-import ImageColors from "react-native-image-colors";
-
-
-
-
 
 
 const MovieDetails = () => {
     const { id } = useLocalSearchParams();
     const { data: movie, loading } = useFetch(() => fetchDetails(id as string));
-    const [borderColor, setBorderColor] = React.useState<string>('#6366f1');
-
-    useEffect(() => {
-        const extractColors = async () => {
-            if(movie?.poster_path){
-                try{
-                    const imageUri = `https://image.tmdb.org/t/p/w500${movie?.poster_path}`;
-                    const colors = await ImageColors.getColors(imageUri, {
-                        fallback: '#6366f1',
-                        cache: true,
-                        key: imageUri,
-                        });
-                    let dominantColor = '#6366f1';
-
-                    if (colors.platform === 'android'){
-                        dominantColor = colors.dominant || colors.vibrant
-                    } else if (colors.platform === 'ios'){
-                        dominantColor = colors.primary || colors.background
-                    }
-
-                    setBorderColor(dominantColor); //set border color based on platform
-                    console.log(dominantColor);
-                } catch (error){
-                    console.log(error)
-                    setBorderColor('#6366f1'); //keep border color default on error
-                }
-            }
-        };
-        extractColors();
-    }, [movie?.poster_path]); //run when poster changes
-
     return (
         <View className="bg-primary flex-1">
             <ScrollView contentContainerStyle={{paddingBottom: 80}}>
 
-                {/*Poster w/ dynamic border*/}
-                <View className="items-center">
-                    <View
-                        style={{
-                            borderWidth: 4,
-                            borderColor: borderColor,
-                            borderRadius: 12,
-                            padding: 2,
-                        }}
-                    >
-                    <Image
-                        source={{uri:`https://image.tmdb.org/t/p/w500${movie?.poster_path}`}}
-                        className="rounded-lg w-[330px] h-[530px]"
-                        resizeMode="stretch" />
-                    </View>
+                {/*Poster*/}
+                <View>
+                    <Image source={{uri:`https://image.tmdb.org/t/p/w500${movie?.poster_path}`}} className="w-full h-[550px]" resizeMode="stretch" />
                 </View>
 
                 {/*Title, check if movie is Adult*/}
@@ -94,7 +46,7 @@ const MovieDetails = () => {
 
                 {/*Genre*/}
                 <View className="flex-col items-start px-7">
-                    <Text style={{color: ''}} className="text-xl font-bold">{"Genre(s): "}
+                    <Text className="text-xl color:#F0F8 font-bold">{"Genre(s): "}
                         <Text className="text-teal-100 text-lg font-semibold">{movie?.genres?.[0]?.name}</Text>
                     </Text>
 

@@ -16,8 +16,7 @@
         "foregroundImage": "./assets/images/logo.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.movie_mobile_app"
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "bundler": "metro",
